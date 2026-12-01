@@ -25,7 +25,7 @@ class AlarmCubit extends Cubit<AlarmStates> {
       helpText: "Set Alarm Time",
     );
     if (picker != null && context.mounted) {
-      MyAlarm.setAlarm(picker, context);
+      await MyAlarm.setAlarm(picker, context);
     }
   }
 

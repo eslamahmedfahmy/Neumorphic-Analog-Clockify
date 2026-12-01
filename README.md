@@ -26,7 +26,7 @@ Taken from a release web build in headless Chrome at phone size (390 x 844). Web
 | State management | Bloc (MVVM-style `view` / `view_model` / `model`) |
 | UI | flutter_neumorphic, analog_clock, google_nav_bar, flutter_svg |
 | Storage | sqflite, path_provider |
-| Alarms | alarm package |
+| Alarms | alarm package, permission_handler |
 
 ## Project structure
 
@@ -58,7 +58,7 @@ flutter run
 - The alarm flow was not tested on a real Android or iOS device, only built in CI.
 - The alarm list is stored with SQLite in app storage. Older installs that used a different storage path are not migrated.
 - Web builds run, but alarms and SQLite do not work there.
-- The app uses `alarm` 5.x (the old 1.2.x had no Android namespace and broke the build). The app does not ask for the Android 13+ notification permission at runtime yet, so the alarm notification may not show until it is allowed in system settings. Not tested on a device.
+- The app uses `alarm` 5.x (the old 1.2.x had no Android namespace and broke the build). On Android the app asks for the notification (Android 13+) and exact-alarm (Android 12+) permissions when you add an alarm; if you refuse, no alarm is set. Not tested on a device or emulator.
 
 ## License
 
