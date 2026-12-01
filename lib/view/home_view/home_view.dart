@@ -1,33 +1,35 @@
-import 'package:clock_analog/view/clock%20view/components/clock.dart';
 import 'package:clock_analog/view/stopwatch_view/stopwatch_view.dart';
 import 'package:clock_analog/view_model/bloc/alarm_bloc/alarm_cubit.dart';
-import 'package:clock_analog/view_model/bloc/home%20bloc/home%20bloc.dart';
-import 'package:clock_analog/view_model/bloc/home%20bloc/home_states.dart';
 import 'package:clock_analog/view_model/bloc/stopwatch_bloc/stopwatch_cubit.dart';
 import 'package:clock_analog/view_model/bloc/time_bloc/time_bloc.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import '../../res/constants.dart';
-import '../alarm view/alarm_view.dart';
-import '../clock view/clock_view.dart';
+import '../alarm_view/alarm_view.dart';
+import '../clock_view/clock_view.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
+
 class _HomeScreenState extends State<HomeScreen> {
   late int _currentIndex;
   late PageController _pageController;
-  late double _scale;
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
     super.initState();
     _currentIndex = 0;
     _pageController = PageController(initialPage: _currentIndex);
-    _scale = 1.0;
   }
 
   @override
@@ -35,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
         backgroundColor: backgroundColor,
         bottomNavigationBar: Container(
-          padding: const EdgeInsets.only(left: 20,right: 20,bottom: 20),
+          padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
           child: GNav(
             selectedIndex: _currentIndex,
             backgroundColor: backgroundColor,
@@ -43,7 +45,10 @@ class _HomeScreenState extends State<HomeScreen> {
             hoverColor: Colors.white,
             haptic: true,
             tabBorderRadius: 30,
-            tabActiveBorder: Border.all(color: Colors.transparent, width: 1,),
+            tabActiveBorder: Border.all(
+              color: Colors.transparent,
+              width: 1,
+            ),
             tabBorder: Border.all(color: Colors.transparent, width: 1),
             curve: Curves.easeOutExpo,
             duration: const Duration(milliseconds: 300),
@@ -57,14 +62,14 @@ class _HomeScreenState extends State<HomeScreen> {
               GButton(
                 icon: Icons.alarm_add,
                 text: 'Alarm',
-                padding: EdgeInsets.symmetric(vertical: 10,horizontal: 20),
+                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
               ),
               GButton(
                 icon: Icons.access_time_rounded,
                 text: 'Time',
               ),
               GButton(
-                icon: CupertinoIcons.globe,
+                icon: Icons.public,
                 text: 'World',
               ),
               GButton(
@@ -73,8 +78,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
             onTabChange: (value) {
-              _pageController.animateToPage(value, duration: const Duration(milliseconds: 300), curve: Curves.easeIn);
-              _scale = 0.0;
+              _pageController.animateToPage(value,
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeIn);
             },
           ),
         ),
@@ -84,24 +90,25 @@ class _HomeScreenState extends State<HomeScreen> {
             return PageView(
               controller: _pageController,
               children: [
-                BlocProvider(create:  (context) => AlarmCubit(),child: const AlarmScreen(),),
-                BlocProvider(create:  (context) => TimeCubit(),child: const ClockScreen(),),
-                BlocProvider(create:  (context) => TimeCubit(),child: const ClockScreen(),),
-                BlocProvider(create:  (context) => StopwatchCubit(),child: const StopWatchScreen(),),
+                BlocProvider(
+                  create: (context) => AlarmCubit(),
+                  child: const AlarmScreen(),
+                ),
+                BlocProvider(
+                  create: (context) => TimeCubit(),
+                  child: const ClockScreen(),
+                ),
+                BlocProvider(
+                  create: (context) => TimeCubit(),
+                  child: const ClockScreen(),
+                ),
+                BlocProvider(
+                  create: (context) => StopwatchCubit(),
+                  child: const StopWatchScreen(),
+                ),
               ],
             );
           },
-        )
-    );
-  }
-
-  void _onPageChanged(int index) {
-    setState(() {
-      if (index == _currentIndex - 1) {
-        _scale = 0.0;
-      } else if (index == _currentIndex + 1) {
-        _scale = 1.0;
-      }
-    });
+        ));
   }
 }

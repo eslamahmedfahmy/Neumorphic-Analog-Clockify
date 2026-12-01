@@ -14,8 +14,8 @@ class Clock extends StatelessWidget {
           width: MediaQuery.of(context).size.width - 100,
           height: MediaQuery.of(context).size.width - 100,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(
-                MediaQuery.of(context).size.width),
+            borderRadius:
+                BorderRadius.circular(MediaQuery.of(context).size.width),
             gradient: LinearGradient(
               colors: [shadowColor, lightShadowColor],
               begin: Alignment.topLeft,
@@ -33,7 +33,7 @@ class Clock extends StatelessWidget {
             ],
           ),
         ),
-         const Positioned(
+        const Positioned(
             top: 10,
             left: 10,
             right: 10,

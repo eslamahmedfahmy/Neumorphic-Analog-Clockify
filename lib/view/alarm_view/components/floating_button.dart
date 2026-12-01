@@ -13,9 +13,13 @@ class FloatingButton extends StatelessWidget {
       onTap: () {
         BlocProvider.of<AlarmCubit>(context).addData(context);
       },
-      child: CircularSoftButton(
+      child: const CircularSoftButton(
         radius: 30,
-        icon: const Icon(Icons.add,color: Colors.pinkAccent,size: 30,),
+        icon: Icon(
+          Icons.add,
+          color: Colors.pinkAccent,
+          size: 30,
+        ),
       ),
     );
   }

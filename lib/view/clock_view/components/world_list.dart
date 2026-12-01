@@ -48,7 +48,7 @@ class WorldCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width - 100,
-      margin: const EdgeInsets.only(left: 30,right: 10, top: 20, bottom: 20),
+      margin: const EdgeInsets.only(left: 30, right: 10, top: 20, bottom: 20),
       height: 170,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       decoration: BoxDecoration(
@@ -106,7 +106,7 @@ class WorldCard extends StatelessWidget {
                           '${state.hour.startsWith('0') ? int.parse(state.hour.substring(1)) + plusTime : int.parse(state.hour) + plusTime}:${state.min}',
                           style: Theme.of(context)
                               .textTheme
-                              .headline1!
+                              .displayLarge!
                               .copyWith(
                                   color: Colors.black54,
                                   fontWeight: FontWeight.w600,
