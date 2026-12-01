@@ -13,13 +13,20 @@ class Body extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 10,),
+          const SizedBox(
+            height: 10,
+          ),
           const MyAppBar(),
-          Text('Alarm',style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-              color: Colors.black,
-              fontSize: 50
-          ),),
-          const SizedBox(height: 200,),
+          Text(
+            'Alarm',
+            style: Theme.of(context)
+                .textTheme
+                .headlineLarge!
+                .copyWith(color: Colors.black, fontSize: 50),
+          ),
+          const SizedBox(
+            height: 200,
+          ),
           const Expanded(child: AlarmList()),
         ],
       ),

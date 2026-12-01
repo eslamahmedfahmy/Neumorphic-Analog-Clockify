@@ -6,13 +6,15 @@ import 'package:flutter_svg/svg.dart';
 import '../../res/constants.dart';
 import '../../view_model/bloc/stopwatch_bloc/stopwatch_cubit.dart';
 import '../common_widget/soft_button.dart';
+
 class StopWatchScreen extends StatefulWidget {
   const StopWatchScreen({super.key});
   @override
   State<StopWatchScreen> createState() => _StopWatchScreenState();
 }
+
 class _StopWatchScreenState extends State<StopWatchScreen> {
-  int sec=0;
+  int sec = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,9 +32,9 @@ class _StopWatchScreenState extends State<StopWatchScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SvgPicture.asset('assets/icons/Settings.svg'),
-                  CircularSoftButton(
+                  const CircularSoftButton(
                     radius: 20,
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.settings,
                       color: Colors.pink,
                     ),
@@ -81,14 +83,14 @@ class _StopWatchScreenState extends State<StopWatchScreen> {
                   }
                 },
                 listener: (context, state) {
-                  if(state is PauseSate ){
-                    sec=int.parse(state.sec);
+                  if (state is PauseSate) {
+                    sec = int.parse(state.sec);
                   }
-                  if(state is StartSate){
-                    sec=int.parse(state.sec);
+                  if (state is StartSate) {
+                    sec = int.parse(state.sec);
                   }
-                  if(state is StopSate){
-                    sec=0;
+                  if (state is StopSate) {
+                    sec = 0;
                   }
                 },
               ),
@@ -125,14 +127,14 @@ class _StopWatchScreenState extends State<StopWatchScreen> {
                       bottom: 10,
                       child: BlocConsumer<StopwatchCubit, StopwatchStates>(
                         listener: (context, state) {
-                          if(state is StartSate){
-                            sec=BlocProvider.of<StopwatchCubit>(context).sec;
+                          if (state is StartSate) {
+                            sec = BlocProvider.of<StopwatchCubit>(context).sec;
                           }
                         },
                         builder: (context, state) {
                           if (state is StartSate) {
                             return AnalogClock(
-                              isLive: state is StartSate,
+                              isLive: true,
                               hourHandColor: Colors.transparent,
                               minuteHandColor: Colors.transparent,
                               numberColor: Colors.black45,
@@ -153,7 +155,14 @@ class _StopWatchScreenState extends State<StopWatchScreen> {
                                 showNumbers: true,
                                 showAllNumbers: true,
                                 showDigitalClock: false,
-                                datetime: DateTime(2023, 1, 0, 0, 0, sec,),
+                                datetime: DateTime(
+                                  2023,
+                                  1,
+                                  0,
+                                  0,
+                                  0,
+                                  sec,
+                                ),
                               ),
                             );
                           }
@@ -170,9 +179,9 @@ class _StopWatchScreenState extends State<StopWatchScreen> {
                       onTap: () {
                         BlocProvider.of<StopwatchCubit>(context).startTimer();
                       },
-                      child: CircularSoftButton(
+                      child: const CircularSoftButton(
                         radius: 40,
-                        icon: const Icon(Icons.play_arrow),
+                        icon: Icon(Icons.play_arrow),
                       ),
                     );
                   } else {
@@ -185,9 +194,9 @@ class _StopWatchScreenState extends State<StopWatchScreen> {
                                   BlocProvider.of<StopwatchCubit>(context)
                                       .pauseTimer();
                                 },
-                                child: CircularSoftButton(
+                                child: const CircularSoftButton(
                                   radius: 40,
-                                  icon: const Icon(Icons.pause),
+                                  icon: Icon(Icons.pause),
                                 ),
                               )
                             : GestureDetector(
@@ -195,9 +204,9 @@ class _StopWatchScreenState extends State<StopWatchScreen> {
                                   BlocProvider.of<StopwatchCubit>(context)
                                       .resumeTimer();
                                 },
-                                child: CircularSoftButton(
+                                child: const CircularSoftButton(
                                   radius: 40,
-                                  icon: const Icon(Icons.play_arrow),
+                                  icon: Icon(Icons.play_arrow),
                                 ),
                               ),
                         GestureDetector(
@@ -205,9 +214,9 @@ class _StopWatchScreenState extends State<StopWatchScreen> {
                             BlocProvider.of<StopwatchCubit>(context)
                                 .stopTimer();
                           },
-                          child: CircularSoftButton(
+                          child: const CircularSoftButton(
                             radius: 40,
-                            icon: const Icon(Icons.stop),
+                            icon: Icon(Icons.stop),
                           ),
                         )
                       ],

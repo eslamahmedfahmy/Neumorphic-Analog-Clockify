@@ -4,39 +4,50 @@ import 'package:clock_analog/view_model/bloc/alarm_bloc/alarm_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../model/alarm_model.dart';
-class MyAlarm {
- static void setAlarm(TimeOfDay time,BuildContext context){
-   final timeOfDay = time;
-   final nextDay = DateTime.now().add(const Duration(days: 1));
-   var dateTime = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, timeOfDay.hour, timeOfDay.minute);
-   if (dateTime.isBefore(DateTime.now())) {
-     dateTime = nextDay;
-   }
-   final alarmSettings = AlarmSettings(
-     id: Random().nextInt(100),
-     dateTime: dateTime,
-     assetAudioPath: 'assets/audio/tune.mp3',
-     loopAudio: true,
-     vibrate: true,
-     volumeMax: true,
-     fadeDuration: 3.0,
-     notificationTitle: 'Alarm is Playing',
-     notificationBody: 'Tap to stop',
-     enableNotificationOnKill: true,
-     stopOnNotificationOpen: true,
-   );
-   Alarm.set(alarmSettings: alarmSettings).then((value) {
-     BlocProvider.of<AlarmCubit>(context).helper.insert(AlarmModel(key: DateTime.now().microsecondsSinceEpoch.toString(),
-         hour: time.hourOfPeriod.toString(),
-         period: time.period.name,
-         min: time.minute.toString(),
-         day: 'Today',
-         isEnabled: 'true',
-         alarmId: alarmSettings.id.toString(),
-         title: 'Alarm N'));
-   }).then((value) {
-     BlocProvider.of<AlarmCubit>(context).getData();
-   });
 
+class MyAlarm {
+  static final Random _random = Random();
+
+  /// A positive 31-bit id. The old range (0 to 99) made collisions likely,
+  /// and a collision silently replaces an existing alarm.
+  static int _newAlarmId() => _random.nextInt(0x7fffffff);
+
+  static void setAlarm(TimeOfDay time, BuildContext context) {
+    // Read the cubit before the async gap so no BuildContext is used after it.
+    final cubit = BlocProvider.of<AlarmCubit>(context);
+    final timeOfDay = time;
+    final now = DateTime.now();
+    var dateTime = DateTime(
+        now.year, now.month, now.day, timeOfDay.hour, timeOfDay.minute);
+    if (dateTime.isBefore(now)) {
+      // The chosen time already passed today: ring tomorrow at that time.
+      dateTime = dateTime.add(const Duration(days: 1));
+    }
+    final alarmSettings = AlarmSettings(
+      id: _newAlarmId(),
+      dateTime: dateTime,
+      assetAudioPath: 'assets/audio/tune.mp3',
+      loopAudio: true,
+      vibrate: true,
+      volumeMax: true,
+      fadeDuration: 3.0,
+      notificationTitle: 'Alarm is Playing',
+      notificationBody: 'Tap to stop',
+      enableNotificationOnKill: true,
+      stopOnNotificationOpen: true,
+    );
+    Alarm.set(alarmSettings: alarmSettings).then((value) {
+      cubit.helper.insert(AlarmModel(
+          key: DateTime.now().microsecondsSinceEpoch.toString(),
+          hour: time.hourOfPeriod.toString(),
+          period: time.period.name,
+          min: time.minute.toString(),
+          day: 'Today',
+          isEnabled: 'true',
+          alarmId: alarmSettings.id.toString(),
+          title: 'Alarm N'));
+    }).then((value) {
+      cubit.getData();
+    });
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
 class DeleteWarningDialog {
-  DeleteWarningDialog(VoidCallback onTap,BuildContext context){
+  DeleteWarningDialog(VoidCallback onTap, BuildContext context) {
     showDialog(
       context: context,
       builder: (context) {
@@ -25,5 +26,4 @@ class DeleteWarningDialog {
       },
     );
   }
-
 }

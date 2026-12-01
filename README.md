@@ -10,7 +10,13 @@ An alarm, analog clock and stopwatch app with a neumorphic design, built with Fl
 - Splash screen and bottom navigation
 - Alarms stored locally with SQLite
 
-(TODO: add screenshots or a short GIF.)
+## Screenshots
+
+Taken from a release web build in headless Chrome at phone size (390 x 844). Web has no SQLite and no alarm support, so the alarm list is empty here. The alarm itself was not run on a device.
+
+| Alarm | Time | Stopwatch | Stopwatch running |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/alarm.png" width="170"> | <img src="docs/screenshots/time.png" width="170"> | <img src="docs/screenshots/stopwatch.png" width="170"> | <img src="docs/screenshots/stopwatch_running.png" width="170"> |
 
 ## Tech stack
 
@@ -41,6 +47,22 @@ cd Neumorphic-Analog-Clockify
 flutter pub get
 flutter run
 ```
+
+## Tests and CI
+
+`flutter test` runs unit tests for the stopwatch, the time cubit and the alarm model, and a widget test for the splash screen. GitHub Actions runs analyze, tests and a debug APK build on every push and pull request.
+
+## Known limits
+
+- The "Time" and "World" tabs show the same clock screen, and the city cards (New York, Islamabad) and their offsets are hardcoded, not real time zone data.
+- Alarms use the `alarm` package. The alarm flow was not tested on a real Android or iOS device, only built in CI.
+- The alarm list is stored with SQLite in app storage. Older installs that used a different storage path are not migrated.
+- Web builds run, but alarms and SQLite do not work there.
+- The `alarm` package is an old version (1.2.x). Newer major versions have a different API and were not tried.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Author
 
