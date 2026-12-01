@@ -55,10 +55,10 @@ flutter run
 ## Known limits
 
 - The "Time" and "World" tabs show the same clock screen, and the city cards (New York, Islamabad) and their offsets are hardcoded, not real time zone data.
-- Alarms use the `alarm` package. The alarm flow was not tested on a real Android or iOS device, only built in CI.
+- The alarm flow was not tested on a real Android or iOS device, only built in CI.
 - The alarm list is stored with SQLite in app storage. Older installs that used a different storage path are not migrated.
 - Web builds run, but alarms and SQLite do not work there.
-- The `alarm` package is an old version (1.2.x). Newer major versions have a different API and were not tried.
+- The app uses `alarm` 5.x (the old 1.2.x had no Android namespace and broke the build). The app does not ask for the Android 13+ notification permission at runtime yet, so the alarm notification may not show until it is allowed in system settings. Not tested on a device.
 
 ## License
 

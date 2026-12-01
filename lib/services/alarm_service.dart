@@ -24,18 +24,23 @@ class MyAlarm {
       dateTime = dateTime.add(const Duration(days: 1));
     }
     final alarmSettings = AlarmSettings(
-      id: _newAlarmId(),
-      dateTime: dateTime,
-      assetAudioPath: 'assets/audio/tune.mp3',
-      loopAudio: true,
-      vibrate: true,
-      volumeMax: true,
-      fadeDuration: 3.0,
-      notificationTitle: 'Alarm is Playing',
-      notificationBody: 'Tap to stop',
-      enableNotificationOnKill: true,
-      stopOnNotificationOpen: true,
-    );
+     id: _newAlarmId(),
+     dateTime: dateTime,
+     assetAudioPath: 'assets/audio/tune.mp3',
+     loopAudio: true,
+     vibrate: true,
+     warningNotificationOnKill: true,
+     volumeSettings: VolumeSettings.fade(
+       volume: 1.0,
+       fadeDuration: const Duration(seconds: 3),
+     ),
+     notificationSettings: const NotificationSettings(
+       title: 'Alarm is Playing',
+       body: 'Tap to stop',
+       stopButton: 'Stop',
+     ),
+   );
+
     Alarm.set(alarmSettings: alarmSettings).then((value) {
       cubit.helper.insert(AlarmModel(
           key: DateTime.now().microsecondsSinceEpoch.toString(),
