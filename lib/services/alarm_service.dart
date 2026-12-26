@@ -55,16 +55,21 @@ class MyAlarm {
       ),
     );
 
+    final day = DateUtils.isSameDay(dateTime, now) ? 'Today' : 'Tomorrow';
+    final label = '${timeOfDay.hourOfPeriod}:'
+        '${timeOfDay.minute.toString().padLeft(2, '0')} '
+        '${timeOfDay.period.name}';
+
     Alarm.set(alarmSettings: alarmSettings).then((value) {
       cubit.helper.insert(AlarmModel(
           key: DateTime.now().microsecondsSinceEpoch.toString(),
           hour: time.hourOfPeriod.toString(),
           period: time.period.name,
           min: time.minute.toString(),
-          day: 'Today',
+          day: day,
           isEnabled: 'true',
           alarmId: alarmSettings.id.toString(),
-          title: 'Alarm N'));
+          title: label));
     }).then((value) {
       cubit.getData();
     });

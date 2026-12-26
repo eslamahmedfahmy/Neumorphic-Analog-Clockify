@@ -61,7 +61,7 @@ class AlarmList extends StatelessWidget {
                               Column(
                                 children: [
                                   Text(
-                                    'Alarm 1',
+                                    snapshot.data![index].title ?? 'Alarm',
                                     style: Theme.of(context)
                                         .textTheme
                                         .headlineSmall!
